@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbfbfc">
+<meta name="description" content="Meet the Caribbean-connected founders building the next generation of financial infrastructure.">
+<title>Caribbean Onchain — Founders, capital, and the future of finance</title>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#directory">Skip to the directory</a>
+
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#home" aria-label="Caribbean Onchain home">
+      <span class="mark" aria-hidden="true"></span>
+      <span>Caribbean <b>Onchain</b></span>
+    </a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#directory">Companies</a>
+      <a href="#contributors">Contributors</a>
+      <a href="#talent">Talent</a>
+      <a href="#capital">Capital</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn-ink btn-sm bar-cta" href="#directory">Explore ecosystem</a>
+    <button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="home">
+
+<section class="hero">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ripples" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="chip rise" style="--d:0"><span class="dot"></span>The Caribbean founder ecosystem</p>
+    <h1 class="rise" style="--d:1">Island roots.<br>Global <em>ambition.</em></h1>
+    <p class="lede rise" style="--d:2">Meet the founders and contributors building the next generation of financial infrastructure — from stablecoins and payments to onchain markets.</p>
+    <div class="cta rise" style="--d:3">
+      <a class="btn btn-ink" href="#directory">Discover the founders <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-soft" href="#about">About the directory</a>
+    </div>
+    <div class="dock rise" style="--d:4" id="dock" aria-label="Companies and organizations in the directory"></div>
+    <p class="caption rise" style="--d:5">The Caribbean <span aria-hidden="true">•</span> Globally connected</p>
+  </div>
+</section>
+
+<section class="stats" aria-label="Ecosystem overview">
+  <div class="wrap stats-in" data-reveal>
+    <div><strong>6</strong><span>Companies</span></div>
+    <div><strong>8</strong><span>Founders</span></div>
+    <div><strong>4</strong><span>Contributors</span></div>
+    <div><strong>10</strong><span>Universities identified</span></div>
+    <div class="hl"><strong>$2.75M</strong><span>Identified capital raised <a class="dag" href="#capital-note" aria-label="See funding footnote">†</a></span></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="directory">
+  <div class="head" data-reveal>
+    <div><p class="eyebrow">The directory</p><h2>Building a new<br class="d-only"> financial landscape.</h2></div>
+    <p>Six companies across the onchain financial stack. Explore who is building, what they do, and the experience behind each team.</p>
+  </div>
+  <div class="toolbar" data-reveal>
+    <div class="seg" id="filters" role="group" aria-label="Filter by sector">
+      <span class="thumb" aria-hidden="true"></span>
+      <button class="filter active" data-filter="all" aria-pressed="true">All companies</button>
+      <button class="filter" data-filter="infrastructure" aria-pressed="false">Infrastructure &amp; FX</button>
+      <button class="filter" data-filter="payments" aria-pressed="false">Payments &amp; wallets</button>
+      <button class="filter" data-filter="markets" aria-pressed="false">Capital markets</button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="9" cy="9" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13.4 13.4 3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search founders, schools..." aria-label="Search companies, founders or schools" autocomplete="off">
+    </label>
+  </div>
+  <div id="resultsMeta" class="meta" aria-live="polite">Showing 6 of 6 companies</div>
+  <div id="companyGrid" class="cards"></div>
+  <div id="empty" class="empty" hidden><p>No matching companies. Try a different search or filter.</p><button class="btn btn-soft btn-sm" id="reset">Clear search</button></div>
+</section>
+
+<section class="sec wrap" id="contributors">
+  <div class="head" data-reveal>
+    <div><p class="eyebrow">The contributors</p><h2>Beyond the founding teams.</h2></div>
+    <p>Caribbean-connected engineers and researchers contributing to some of the leading organizations in the onchain economy.</p>
+  </div>
+  <div class="people" id="contributorsGrid"></div>
+</section>
+
+<section class="sec tint" id="talent">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div><p class="eyebrow">The talent network</p><h2>Global education.<br>Regional perspective.</h2></div>
+      <p>From academic research to engineering, fintech and entrepreneurship, this network brings together a diverse range of training and experience.</p>
+    </div>
+    <div class="talent">
+      <div class="unis" id="universities" data-reveal></div>
+      <aside class="panel" data-reveal>
+        <div class="panel-glow" aria-hidden="true"></div>
+        <p class="eyebrow">Experience across industries</p>
+        <h3>From research<br> to real-world<br> solutions.</h3>
+        <dl>
+          <div><dt>Research &amp; academia</dt><dd>Google-funded research · ICIP · SPIE</dd></div>
+          <div><dt>Technology</dt><dd>Google · Polygon Labs</dd></div>
+          <div><dt>Blockchain &amp; finance</dt><dd>Coordinape · Bitt · Rhodium Labs</dd></div>
+        </dl>
+        <p class="fine">Selected experience across the founders and contributors listed, not company partnerships.</p>
+      </aside>
+    </div>
+    <p class="note" data-reveal>University backgrounds for Tony Olendo, Mark Pereira and Alysia Huggins remain unconfirmed; Mark attended Fatima College in Trinidad. Kim Adams’ degree details are not yet confirmed.</p>
+  </div>
+</section>
+
+<section class="sec wrap" id="capital">
+  <div class="head" data-reveal>
+    <div><p class="eyebrow">Capital &amp; connections</p><h2>Backed by the world.</h2></div>
+    <p>Capital, ecosystem support and accelerator participation connect these founders to a global network of builders and investors.</p>
+  </div>
+  <div class="capital">
+    <div class="raise" data-reveal>
+      <span class="label">Identified fundraising</span>
+      <div class="figure">$2.75<span>M</span></div>
+      <div class="bar-chart" id="fundBar" role="img" aria-label="ViFi 2 million dollars; SpotPay 500 thousand dollars; Folio 250 thousand dollars">
+        <i style="--w:72.7273%" data-k="0"></i><i style="--w:18.1818%" data-k="1"></i><i style="--w:9.0909%" data-k="2"></i>
+      </div>
+      <ul class="key" id="fundKey">
+        <li data-k="0"><i></i><span>ViFi</span><b>$2M</b></li>
+        <li data-k="1"><i></i><span>SpotPay · Y Combinator W26</span><b>$500K</b></li>
+        <li data-k="2"><i></i><span>Folio · MetaDAO raise</span><b>$250K</b></li>
+      </ul>
+      <p class="fine" id="capital-note">† USD. ViFi is founder-reported; SpotPay is based on <a href="https://www.ycombinator.com/deal" target="_blank" rel="noopener">YC’s standard $500K investment</a>; Folio raised via MetaDAO. Excludes grants, undisclosed amounts and WAM founder financing.</p>
+    </div>
+    <div class="backers" data-reveal>
+      <div>
+        <span class="label">Investors · ViFi</span>
+        <ul class="tags"><li>Coinbase Ventures Base Ecosystem Fund</li><li>Bankless Ventures</li><li>Scroll Foundation</li><li>Lava VC</li><li>YZi Labs</li></ul>
+        <p class="fine">Also supported by friends &amp; family.</p>
+      </div>
+      <div>
+        <span class="label">Grants · ViFi</span>
+        <ul class="tags"><li>Circle</li><li>Uniswap Foundation</li></ul>
+      </div>
+      <div>
+        <span class="label">Accelerator / fundraising platform</span>
+        <ul class="tags"><li>Y Combinator · SpotPay W26</li><li>MetaDAO · Folio</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="aura aura-b" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap about-in" data-reveal>
+    <p class="eyebrow">About Caribbean Onchain</p>
+    <h2>Small islands.<br>Big ideas.</h2>
+    <p class="big">A living directory celebrating the founders and contributors with Caribbean connections who are advancing blockchain, fintech and stablecoin infrastructure around the world.</p>
+    <p>Our starting cohort spans founders building from or for the region, alongside Caribbean diaspora talent. This is a curated first edition, not an exhaustive list or an official membership organization.</p>
+    <a class="btn btn-ink" href="#directory">Explore the directory</a>
+  </div>
+</section>
+
+<section class="wrap method">
+  <details>
+    <summary><span>Sources and methodology</span><i aria-hidden="true"></i></summary>
+    <div class="method-in">
+      <p>This initial directory is based on founder-provided information and publicly available company and founder sources. Funding amounts and career details are informational, not independently audited. Unconfirmed information has been omitted or flagged. The eight founders represent the original Caribbean-connected cohort, not every co-founder of each company. Contributors are listed separately for their individual professional work; company affiliations do not imply an organizational partnership or endorsement.</p>
+      <div class="sources">
+        <a href="https://vifilabs.xyz/" target="_blank" rel="noopener">ViFi website</a>
+        <a href="https://gov.scroll.io/delegates/0x7f4a86478cdd09aae270bf3800e06e67db50c76d" target="_blank" rel="noopener">Tony's Scroll profile</a>
+        <a href="https://www.getguap.app/" target="_blank" rel="noopener">Guap website</a>
+        <a href="https://www.linkedin.com/in/ariramdial" target="_blank" rel="noopener">Ari's professional profile</a>
+        <a href="https://www.yorku.ca/alumniandfriends/2021-top30/" target="_blank" rel="noopener">York alumni recognition</a>
+        <a href="https://wam.money/about" target="_blank" rel="noopener">WAM team</a>
+        <a href="https://www.guardian.co.tt/business/pereira-launches-digital-wallet-platform-6.2.2430617.070ddba82d" target="_blank" rel="noopener">WAM founder profile</a>
+        <a href="https://bb.linkedin.com/in/kimberlyadams15" target="_blank" rel="noopener">Kim's professional profile</a>
+        <a href="https://www.linkedin.com/company/naytive" target="_blank" rel="noopener">Naytive company profile</a>
+        <a href="https://tryfolio.io/team/" target="_blank" rel="noopener">Folio team</a>
+        <a href="https://metadao.fi/companies/folio" target="_blank" rel="noopener">Folio fundraising</a>
+        <a href="https://www.ycombinator.com/companies/spotpay" target="_blank" rel="noopener">SpotPay YC profile</a>
+        <a href="https://www.ycombinator.com/deal" target="_blank" rel="noopener">YC standard investment terms</a>
+        <a href="https://lvl.tt/" target="_blank" rel="noopener">Joshua Allum’s website</a>
+        <a href="https://www.linkedin.com/posts/zed-labs_zedfeatures-zedlabs-trinidadandtobago-activity-6979839324938715136-g_oH" target="_blank" rel="noopener">Joshua’s alumni background</a>
+        <a href="https://bradbachu.github.io/" target="_blank" rel="noopener">Brad Bachu’s research and education</a>
+        <a href="https://app.blockworks.com/report/bwr-2025-theses" target="_blank" rel="noopener">Marc-Thomas’s Blockworks research</a>
+        <a href="https://uk.linkedin.com/in/marcarjoon" target="_blank" rel="noopener">Marc-Thomas’s professional profile</a>
+        <a href="https://luma.com/user/alysiaespresso" target="_blank" rel="noopener">Alysia Huggins’s profile</a>
+        <a href="https://www.linkedin.com/in/alysia-huggins" target="_blank" rel="noopener">Alysia’s professional background</a>
+        <a href="https://commons.wikimedia.org/wiki/File:Uniswap_Logo.png" target="_blank" rel="noopener">Uniswap mark © Uniswap Labs (GPLv3, via Wikimedia Commons)</a>
+      </div>
+      <p class="fine">Last updated December 22, 2026. ViFi funding and Varoun’s academic background were supplied by the founder. Company marks and app icons are sourced from the respective official websites.</p>
+    </div>
+  </details>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span><span>Caribbean <b>Onchain</b></span></a>
+    <p>Caribbean-connected talent. A global financial future.</p>
+    <a class="top" href="#home">Back to top <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</footer>
+
+<dialog id="profileDialog" aria-labelledby="dlgTitle">
+  <div class="dlg-bar">
+    <span class="dlg-count" id="dlgCount"></span>
+    <div class="dlg-nav">
+      <button id="dlgPrev" aria-label="Previous company"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="dlgNext" aria-label="Next company"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="close" aria-label="Close company profile"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+  <div id="dialogContent" class="dlg-body"></div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
