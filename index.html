@@ -19,6 +19,7 @@
       <span>Caribbean <b>Onchain</b></span>
     </a>
     <nav id="nav" aria-label="Main navigation">
+      <a href="#calendar">Calendar</a>
       <a href="#directory">Companies</a>
       <a href="#contributors">Contributors</a>
       <a href="#talent">Talent</a>
@@ -36,7 +37,10 @@
   <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="ripples" aria-hidden="true"></div>
   <div class="wrap hero-in">
-    <p class="chip rise" style="--d:0"><span class="dot"></span>The Caribbean founder ecosystem</p>
+    <div class="chips rise" style="--d:0">
+      <p class="chip"><span class="dot"></span>The Caribbean founder ecosystem</p>
+      <a class="chip chip-next" id="nextUp" href="#calendar" hidden></a>
+    </div>
     <h1 class="rise" style="--d:1">Island roots.<br>Global <em>ambition.</em></h1>
     <p class="lede rise" style="--d:2">Meet the founders and contributors building the next generation of financial infrastructure — from stablecoins and payments to onchain markets.</p>
     <div class="cta rise" style="--d:3">
@@ -55,6 +59,33 @@
     <div><strong>4</strong><span>Contributors</span></div>
     <div><strong>10</strong><span>Universities identified</span></div>
     <div class="hl"><strong>$2.75M</strong><span>Identified capital raised <a class="dag" href="#capital-note" aria-label="See funding footnote">†</a></span></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="calendar">
+  <div class="head" data-reveal>
+    <div><p class="eyebrow">The 2027 calendar</p><h2>Where to be,<br class="d-only"> island to island.</h2></div>
+    <p>Community meetups, fintech summits, onchain conferences and carnival season in one view. Pick an event for details and save it to your itinerary.</p>
+  </div>
+  <div data-reveal>
+    <div class="toolbar">
+      <div class="seg cal-seg" id="calFilters" role="group" aria-label="Filter events">
+        <span class="thumb" aria-hidden="true"></span>
+        <button class="cal-filter active" data-type="all" aria-pressed="true">All events</button>
+        <button class="cal-filter" data-type="community" aria-pressed="false"><i class="t-community" aria-hidden="true"></i>Community</button>
+        <button class="cal-filter" data-type="caribbean" aria-pressed="false"><i class="t-caribbean" aria-hidden="true"></i>Caribbean</button>
+        <button class="cal-filter" data-type="global" aria-pressed="false"><i class="t-global" aria-hidden="true"></i>Global</button>
+        <button class="cal-filter" data-type="culture" aria-pressed="false"><i class="t-culture" aria-hidden="true"></i>Carnival</button>
+        <button class="cal-filter" data-type="saved" aria-pressed="false">My itinerary <span id="calCount">0</span></button>
+      </div>
+      <div class="cal-step">
+        <button id="calPrev" aria-label="Previous event"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button id="calNext" aria-label="Next event"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="year" id="year" role="group" aria-label="2027 events by month"></div>
+    <div class="stop" id="calDetail" aria-live="polite"></div>
+    <p class="note">Listed for information only, not as a partnership or endorsement. Dates last checked December 30, 2026. Confirm with the organizer before booking travel.</p>
   </div>
 </section>
 
