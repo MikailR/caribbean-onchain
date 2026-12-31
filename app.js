@@ -143,6 +143,118 @@
     if (opener && document.contains(opener)) opener.focus();
   });
 
+  /* ---------- calendar ---------- */
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var STAR = '<svg viewBox="0 0 16 16" width="12" height="12" role="img" aria-label="In my itinerary"><path d="m8 1.6 1.9 4.1 4.5.5-3.3 3 .9 4.4L8 11.4l-4 2.2.9-4.4-3.3-3 4.5-.5z" fill="currentColor"/></svg>';
+  var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var toDate = function (s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }; // local time, not UTC
+  var events = D.events.map(function (e) {
+    var o = Object.assign({}, e), p;
+    if (e.month) { p = e.month.split("-").map(Number); o.from = new Date(p[0], p[1] - 1, 1); o.to = new Date(p[0], p[1], 0); }
+    else { o.from = toDate(e.start); o.to = toDate(e.end || e.start); }
+    o.long = o.from.getMonth() !== o.to.getMonth();
+    return o;
+  }).sort(function (a, b) { return a.from - b.from; });
+  var SAVE_KEY = "co-itinerary-2027", saved = [];
+  try { saved = JSON.parse(localStorage.getItem(SAVE_KEY)) || []; } catch (e) {}
+  saved = saved.filter(function (id) { return events.some(function (e) { return e.id === id; }); });
+  var isSaved = function (e) { return saved.indexOf(e.id) !== -1; };
+  var year = $("#year"), detail = $("#calDetail"), calSeg = $("#calFilters"), calThumb = $(".thumb", calSeg), calType = "all";
+  var upNext = events.filter(function (e) { return e.to >= today; })[0];
+  var picked = upNext || events[events.length - 1];
+  var mon = function (d) { return MONTHS[d.getMonth()].slice(0, 3); };
+
+  function dates(e) {
+    if (e.month) return "TBA";
+    if (e.long) return e.from.getDate() + "\u00a0" + mon(e.from) + " – " + e.to.getDate() + "\u00a0" + mon(e.to);
+    return e.end ? e.from.getDate() + "–" + e.to.getDate() : String(e.from.getDate());
+  }
+  function countdown(e) {
+    if (e.to < today) return "Finished";
+    if (e.month) return "";
+    var n = Math.round((e.from - today) / 864e5);
+    return n <= 0 ? "Happening now" : n === 1 ? "Tomorrow" : "In " + n + " days";
+  }
+  function calList() {
+    return events.filter(function (e) { return calType === "all" || (calType === "saved" ? isSaved(e) : e.type === calType); });
+  }
+  function googleLink(e) {
+    var stamp = function (d) { return d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2); };
+    var end = new Date(e.to.getFullYear(), e.to.getMonth(), e.to.getDate() + 1); // Google's end date is exclusive
+    return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(e.name) + "&dates=" + stamp(e.from) + "/" + stamp(end) +
+      "&location=" + encodeURIComponent(e.place) + "&details=" + encodeURIComponent(e.url || e.about);
+  }
+  function renderDetail() {
+    var e = picked, on;
+    $("#calPrev").disabled = $("#calNext").disabled = calList().length < 2;
+    if (!e) { detail.innerHTML = '<p class="stop-none">Your itinerary is empty. Choose “All events”, pick one and select “Add to my itinerary”.</p>'; return; }
+    on = isSaved(e);
+    detail.innerHTML =
+      '<div class="stop-date' + (e.long || e.month ? " long" : "") + '"><strong>' + (e.month ? MONTHS[e.from.getMonth()] : dates(e)) + "</strong><span>" +
+      (e.long || e.month ? "" : MONTHS[e.from.getMonth()] + " ") + e.from.getFullYear() + (countdown(e) ? "<br>" + countdown(e) : "") + "</span></div>" +
+      "<div>" + (e.flag ? '<span class="stop-flag">' + esc(e.flag) + "</span>" : "") + "<h3>" + esc(e.name) + '</h3><p class="sector">' + esc(e.place) + '</p><p class="desc">' + esc(e.about) + "</p></div>" +
+      '<div class="stop-act"><button id="calSave" aria-pressed="' + on + '">' + (on ? STAR + " In my itinerary" : "Add to my itinerary") + "</button>" +
+      (e.month || e.flag ? "" : '<a href="' + esc(googleLink(e)) + '" target="_blank" rel="noopener">Add to Google Calendar</a>') +
+      (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">More about this event ' + OUT + "</a>" : "") + "</div>";
+  }
+  function renderCalendar() {
+    var list = calList();
+    if (list.indexOf(picked) === -1) picked = list.filter(function (e) { return e.to >= today; })[0] || list[0] || null;
+    $("#calCount").textContent = saved.length;
+    year.innerHTML = MONTHS.map(function (m, i) {
+      var here = list.filter(function (e) { return e.from.getMonth() <= i && e.to.getMonth() >= i; });
+      return '<div class="month' + (here.length ? "" : " none") + (today.getFullYear() === 2027 && today.getMonth() === i ? " now" : "") + '"><h3 aria-label="' + m + '">' + m.slice(0, 3) + "</h3>" +
+        here.map(function (e) {
+          var when = !e.long ? dates(e) : i === e.from.getMonth() ? "From " + e.from.getDate() : i === e.to.getMonth() ? "Until " + e.to.getDate() : "All month";
+          return '<button class="ev t-' + e.type + (e.to < today ? " past" : "") + '" data-event="' + e.id + '" aria-pressed="' + (e === picked) + '"><span><i aria-hidden="true"></i>' + when + (isSaved(e) ? STAR : "") + "</span>" + esc(e.short) + "</button>";
+        }).join("") + "</div>";
+    }).join("");
+    renderDetail(); moveCalThumb();
+  }
+  function moveCalThumb() {
+    var b = $(".active", calSeg);
+    calThumb.style.width = b.offsetWidth + "px"; calThumb.style.height = b.offsetHeight + "px";
+    calThumb.style.transform = "translate(" + b.offsetLeft + "px," + b.offsetTop + "px)";
+  }
+  function showPicked(smooth) {
+    var b = $("[aria-pressed=true]", year); if (!b) return;
+    var c = b.parentElement, left = c.getBoundingClientRect().left - year.getBoundingClientRect().left + year.scrollLeft - (year.clientWidth - c.offsetWidth) / 2;
+    year.scrollTo({ left: left, behavior: smooth && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "auto" });
+  }
+  function pick(e) {
+    picked = e;
+    $$(".ev", year).forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.event === e.id)); });
+    renderDetail(); showPicked(true);
+  }
+  function calStep(n) { var l = calList(); if (l.length) pick(l[(l.indexOf(picked) + n + l.length) % l.length]); }
+  calSeg.addEventListener("click", function (e) {
+    var b = e.target.closest(".cal-filter"); if (!b) return;
+    calType = b.dataset.type;
+    $$(".cal-filter", calSeg).forEach(function (x) { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    renderCalendar(); showPicked();
+  });
+  year.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-event]"); if (!b) return;
+    pick(events.filter(function (x) { return x.id === b.dataset.event; })[0]);
+  });
+  $("#calPrev").addEventListener("click", function () { calStep(-1); });
+  $("#calNext").addEventListener("click", function () { calStep(1); });
+  detail.addEventListener("click", function (e) {
+    if (!e.target.closest("#calSave")) return;
+    if (isSaved(picked)) saved.splice(saved.indexOf(picked.id), 1); else saved.push(picked.id);
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(saved)); } catch (err) {}
+    var x = year.scrollLeft; renderCalendar(); year.scrollLeft = x;
+    var s = $("#calSave"); if (s) s.focus({ preventScroll: true });
+  });
+  window.addEventListener("resize", moveCalThumb);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveCalThumb);
+  if (upNext) {
+    var nextEl = $("#nextUp");
+    nextEl.innerHTML = "<span>Next up: <b>" + esc(upNext.short) + "</b>, " + (upNext.month ? MONTHS[upNext.from.getMonth()] : dates(upNext) + (upNext.long ? "" : " " + mon(upNext.from))) + "</span>" + ARROW;
+    nextEl.hidden = false;
+  }
+  renderCalendar(); showPicked();
+
   /* ---------- nav ---------- */
   var top = $("#bar"), menu = $("#menu"), nav = $("#nav");
   function onScroll() { top.classList.toggle("stuck", window.scrollY > 8); if (window.scrollY < 300) $$("a.on", nav).forEach(function (a) { a.classList.remove("on"); }); }
@@ -167,7 +279,7 @@
         if (en.isIntersecting) links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id); });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["directory", "contributors", "talent", "capital", "about"].forEach(function (id) { so.observe(document.getElementById(id)); });
+    ["calendar", "directory", "contributors", "talent", "capital", "about"].forEach(function (id) { so.observe(document.getElementById(id)); });
   } else targets.forEach(function (t) { t.classList.add("in"); });
 
   var h = location.hash.slice(1);

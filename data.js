@@ -121,5 +121,141 @@ window.CO = {
     { name: "ViFi", note: "Founder-reported", amount: 2000000, label: "$2M" },
     { name: "SpotPay", note: "Y Combinator W26", amount: 500000, label: "$500K" },
     { name: "Folio", note: "MetaDAO raise", amount: 250000, label: "$250K" }
+  ],
+  /* 2027 calendar. Everything here is public, so keep private plans out of this file.
+     type: "community", "caribbean", "global" or "culture".
+     start and end are YYYY-MM-DD (leave out end for one-day events).
+     Use month: "2027-06" in place of start when the exact date is not known.
+     flag (optional): a short note when details are not final. url is optional. */
+  events: [
+    {
+      id: "fireside27", type: "community", start: "2027-01-12", end: "2027-01-13",
+      name: "Fireside with Varoun", short: "Fireside with Varoun",
+      place: "The Estate",
+      about: "From the Caribbean Builders Community 2027 schedule."
+    },
+    {
+      id: "hackerhouse27", type: "community", start: "2027-01-14", end: "2027-02-07",
+      name: "The Estate Hacker House", short: "Estate Hacker House",
+      place: "The Estate",
+      about: "Hosted by Caribbean Onchain, running for three and a half weeks across January and February."
+    },
+    {
+      id: "folio-uwi27", type: "community", start: "2027-01-15",
+      name: "Folio GTW with FIS (UWI)", short: "Folio × FIS (UWI)",
+      place: "UWI",
+      about: "From the Caribbean Builders Community 2027 schedule."
+    },
+    {
+      id: "fix27", type: "caribbean", start: "2027-01-27", end: "2027-01-29",
+      name: "FinTech Islands (FiX27)", short: "FinTech Islands",
+      place: "Sam Lord’s Castle, St. Philip, Barbados",
+      about: "The region’s fintech summit, bringing together founders, banks, regulators and investors. Includes a startup pitch stage.",
+      url: "https://www.fintechislands.com/"
+    },
+    {
+      id: "ccw27", type: "caribbean", start: "2027-02-01", end: "2027-02-05",
+      name: "Cayman Crypto Week", short: "Cayman Crypto Week",
+      place: "Hotel Indigo, Grand Cayman",
+      about: "A week of Web3, fintech and digital asset programming, with the main conference on 3 and 4 February.",
+      url: "https://ccw2027.com/"
+    },
+    {
+      id: "fc27", type: "caribbean", start: "2027-02-08", end: "2027-02-12",
+      name: "Financial Cryptography and Data Security 2027 (FC27)", short: "Financial Crypto (FC27)",
+      place: "Accra Beach Hotel & Spa, Barbados", flag: "Details preliminary",
+      about: "International conference on financial cryptography and data security.",
+      url: "https://ifca.ai/fc27/index.html"
+    },
+    {
+      id: "ttcarnival27", type: "culture", start: "2027-02-08", end: "2027-02-09",
+      name: "Trinidad and Tobago Carnival", short: "T&T Carnival",
+      place: "Port of Spain, Trinidad",
+      about: "Carnival Monday and Tuesday. It starts three days after Cayman Crypto Week closes, so the two fit in one trip.",
+      url: "https://visittrinidad.tt/things-to-do/carnival/"
+    },
+    {
+      id: "tedxuwi27", type: "community", start: "2027-03-05",
+      name: "TEDxUWI", short: "TEDxUWI",
+      place: "UWI St. Augustine Campus, Trinidad",
+      about: "From the Caribbean Builders Community 2027 schedule."
+    },
+    {
+      id: "ethdenver27", type: "global", start: "2027-03-24", end: "2027-03-25",
+      name: "ETHDenver 2027", short: "ETHDenver",
+      place: "Colorado Convention Center, Denver, USA",
+      about: "The tenth edition of the Ethereum builder conference, with a hackathon alongside and a wider week of events from 22 to 26 March.",
+      url: "https://ethdenver.com/"
+    },
+    {
+      id: "jacarnival27", type: "culture", start: "2027-04-04",
+      name: "Carnival in Jamaica: Road March", short: "Jamaica Carnival",
+      place: "Kingston, Jamaica",
+      about: "Road March Sunday, the peak of Jamaica’s carnival season, one week after Easter.",
+      url: "https://www.visitjamaica.com/carnival-in-jamaica/events-calendar/"
+    },
+    {
+      id: "ethcc27", type: "global", start: "2027-04-12", end: "2027-04-15",
+      name: "EthCC[10]", short: "EthCC",
+      place: "Palais des Festivals, Cannes, France",
+      about: "The tenth Ethereum Community Conference: four days of technical and community talks.",
+      url: "https://ethcc.io/"
+    },
+    {
+      id: "caids27", type: "caribbean", start: "2027-04-21", end: "2027-04-22",
+      name: "Caribbean AI & Data Infrastructure Summit", short: "Caribbean AI Summit",
+      place: "Port of Spain, Trinidad",
+      about: "First edition of a regional summit on AI and the data infrastructure behind it.",
+      url: "https://caribbean-ai.org/summit/"
+    },
+    {
+      id: "consensus27", type: "global", start: "2027-05-04", end: "2027-05-06",
+      name: "Consensus Miami 2027", short: "Consensus Miami",
+      place: "Miami Beach Convention Center, USA",
+      about: "CoinDesk’s conference on digital assets, tokenization and AI, and the closest of the big global events to the region.",
+      url: "https://consensus.coindesk.com/"
+    },
+    {
+      id: "seed27", type: "caribbean", start: "2027-05-19", end: "2027-05-22",
+      name: "Caribbean SEED Summit", short: "SEED Summit",
+      place: "Hilton Barbados, and online", flag: "Dates tentative",
+      about: "The Caribbean Science Foundation’s summit for STEM-based startups, including pitches to investors.",
+      url: "https://caribbeanscience.org/stem-summit/"
+    },
+    {
+      id: "cdb27", type: "caribbean", month: "2027-06",
+      name: "Caribbean Development Bank Annual Meeting", short: "CDB Annual Meeting",
+      place: "Belize", flag: "Exact dates to be announced",
+      about: "The bank’s 57th annual meeting, bringing together the region’s finance ministers and development partners.",
+      url: "https://www.pressoffice.gov.bz/belize-assumes-chairmanship-of-cdb-board-of-governors-set-to-host-57th-annual-meeting-in-2027/"
+    },
+    {
+      id: "cropover27", type: "culture", start: "2027-08-02",
+      name: "Crop Over: Grand Kadooment", short: "Crop Over",
+      place: "Bridgetown, Barbados", flag: "Expected date, not yet confirmed",
+      about: "The finale of Barbados’s Crop Over festival, traditionally held on the first Monday in August.",
+      url: "https://en.wikipedia.org/wiki/Crop_Over"
+    },
+    {
+      id: "breakpoint27", type: "global", start: "2027-09-08", end: "2027-09-10",
+      name: "Solana Breakpoint 2027", short: "Solana Breakpoint",
+      place: "Pier 48, San Francisco, USA",
+      about: "The Solana Foundation’s annual conference, in the United States for the first time.",
+      url: "https://solana.com/breakpoint"
+    },
+    {
+      id: "token2049sg27", type: "global", start: "2027-10-06", end: "2027-10-07",
+      name: "TOKEN2049 Singapore", short: "TOKEN 2049",
+      place: "Marina Bay Sands, Singapore",
+      about: "A large global crypto conference, with a hackathon and a week of side events around it.",
+      url: "https://token2049.com/singapore"
+    },
+    {
+      id: "devcon27", type: "global", start: "2027-10-12", end: "2027-10-14",
+      name: "Devcon IX", short: "Devcon",
+      place: "Lisbon Congress Centre, Portugal",
+      about: "The Ethereum Foundation’s conference for developers, researchers and builders.",
+      url: "https://devcon.org/lisbon/"
+    }
   ]
 };
