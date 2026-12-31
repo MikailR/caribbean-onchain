@@ -171,6 +171,45 @@ h2{font-weight:500;font-size:clamp(36px,4.3vw,60px);line-height:1.02;letter-spac
 .stop-act button[aria-pressed=true]{background:var(--sea-soft);color:var(--sea-deep)}
 .stop-none{grid-column:1/-1;align-self:center;text-align:center;color:var(--mute)}
 
+/* members */
+#memberEntry[hidden],.band[hidden],.form-error[hidden]{display:none}
+.member-av{width:40px;height:40px;font-size:13px;transition:box-shadow .25s}
+.member-av:hover{box-shadow:var(--sh-2)}
+.band{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:22px;padding:16px 18px 16px 24px;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-1);min-height:72px}
+.band.in{background:var(--sea-soft);box-shadow:none}
+.band p{flex:1 1 280px;font-size:16px;color:var(--mute);overflow-wrap:anywhere}
+.band.in p{color:#2f5a5b}
+.band strong{font-weight:550;color:var(--ink)}
+.band-act{display:flex;gap:8px;flex-wrap:wrap}
+.ev.pending:not([aria-pressed=true]){background:none;box-shadow:inset 0 0 0 1px var(--line-2)}
+.ev svg+svg{margin-left:0}
+.stop-flag.lock{display:inline-flex;align-items:center;gap:6px;background:var(--sea-soft);color:var(--sea-deep)}
+.stop-act .quiet{background:#fff;color:var(--ink)}
+.stop-act .quiet:hover{background:var(--tint)}
+.dlg-sm{width:min(480px,100vw - 32px)}
+.dlg-sm .dlg-body{padding:4px 32px 32px}
+.dlg-sm h2{font-size:32px;letter-spacing:-.04em;line-height:1.1}
+.dlg-lede{margin:12px 0 24px;color:var(--mute);font-size:16px}
+.google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:52px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #747775;color:#1f1f1f;font-size:16px;font-weight:500;transition:background .25s}
+.google:hover{background:#f6f8fa}
+.google:disabled,.btn:disabled{opacity:.55;cursor:default}
+.dlg-sm .fine{margin-top:18px}
+.form-error{margin-top:14px;color:#a3261b;font-size:14.5px}
+.acct{display:flex;align-items:center;gap:16px;margin:4px 0 26px}
+.acct>div{min-width:0}
+.acct .av{width:56px;height:56px;font-size:17px}
+.acct h2{font-size:25px}
+.acct p{margin-top:4px;color:var(--mute);font-size:15px;overflow-wrap:anywhere}
+#hostForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#hostForm .wide,.clash,#hostForm .form-error{grid-column:1/-1;margin:0}
+#hostForm label{font-size:14.5px;font-weight:500}
+#hostForm :is(input,select,textarea){display:block;width:100%;min-height:46px;margin-top:6px;padding:10px 14px;border:0;border-radius:var(--r-sm);background:#fff;box-shadow:inset 0 0 0 1px var(--line-2);font-size:16px;font-weight:400;line-height:1.4;color:var(--ink)}
+#hostForm :is(input,select,textarea):focus-visible{outline:2px solid var(--sea);outline-offset:0}
+#hostForm .btn{justify-content:center}
+.clash{padding:11px 15px;border-radius:var(--r-sm);background:var(--tint);font-size:14.5px;line-height:1.45;color:var(--mute)}
+.clash.busy{background:#fdeee0;color:#84430e}
+.clash.free{background:var(--sea-soft);color:var(--sea-deep)}
+
 /* company cards */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{position:relative;display:flex;flex-direction:column;padding:28px 28px 22px;border-radius:var(--r);background:var(--surface);box-shadow:var(--sh-1);transition:transform .5s var(--ease),box-shadow .5s var(--ease);animation:pop .6s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
@@ -370,7 +409,9 @@ dialog::backdrop{background:rgba(244,245,247,.6);backdrop-filter:blur(14px) satu
   .bar nav a{padding:14px 0;border-radius:0;font-size:22px;letter-spacing:-.025em;color:var(--ink);border-bottom:1px solid var(--line)}
   .bar nav a:hover{background:none}
   .bar-cta{display:none}
-  .menu{display:block}
+  .menu{display:block;margin-left:0}
+  #memberEntry{margin-left:auto}
+  #memberEntry[hidden]+.menu{margin-left:auto}
   .head{grid-template-columns:1fr;gap:20px;margin-bottom:36px}
   .head>p{justify-self:start;max-width:560px}
 }
@@ -404,6 +445,11 @@ dialog::backdrop{background:rgba(244,245,247,.6);backdrop-filter:blur(14px) satu
   .seg .thumb{border-radius:18px}
   .filter{padding:0 8px;font-size:14px;height:42px}
   .cal-filter{padding:0 8px;font-size:14px;height:42px}
+  .dlg-sm .dlg-body{padding:4px 22px 28px}
+  .dlg-sm{width:100vw}
+  #hostForm :is(input,select,textarea){padding-inline:10px}
+  .band{padding:18px 20px}
+  .band-act,.band-act .btn{flex:1 1 auto;justify-content:center}
   .stop{grid-template-columns:minmax(0,1fr);gap:20px;padding:26px 22px}
   .cards,.people{grid-template-columns:1fr;gap:14px}
   .card{padding:24px 22px 20px}
