@@ -1,0 +1,7 @@
+# Local settings and secrets. This repo is public and the whole folder is published as the website.
+.env
+.env.*
+*.env
+.envrc
+# A template with no real values is fine to share.
+!.env.example
